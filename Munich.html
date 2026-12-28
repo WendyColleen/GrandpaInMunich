@@ -6,10 +6,11 @@
 <title>Darlene's trip to Munich</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   :root{
+    --header-h: 149px; /* 120px logo + 28px padding + 1px border */
     --ground: #F8F4EC;
     --ground-2: #EFE8DB;
     --card: #FFFDF9;
@@ -116,13 +117,13 @@
   }
   .container.tour-active{
     grid-template-columns: 380px 1fr;
-    height: calc(100vh - 61px);
+    height: calc(100vh - var(--header-h));
   }
   @media (max-width: 900px){
     .container.tour-active{
       grid-template-columns: 1fr;
       grid-template-rows: 42vh 1fr;
-      height: calc(100vh - 61px);
+      height: calc(100vh - var(--header-h));
     }
     .container.tour-active .sidebar{
       height: 42vh;
@@ -225,7 +226,7 @@
   .container.tour-active.single-stop{
     grid-template-columns: 1fr;
     grid-template-rows: 30vh 1fr;
-    height: calc(100vh - 61px);
+    height: calc(100vh - var(--header-h));
   }
   .container.tour-active.single-stop .sidebar{
     border-right: none;
@@ -239,7 +240,7 @@
     .container.tour-active.single-stop{
       grid-template-columns: 1fr 420px;
       grid-template-rows: 1fr;
-      height: calc(100vh - 61px);
+      height: calc(100vh - var(--header-h));
     }
     .container.tour-active.single-stop .sidebar{
       order: 2;
@@ -301,6 +302,11 @@
   .stop-image-wrap svg{ width:100%; height:100%; display:block; }
   .stop-image-wrap img{ width:100%; height:100%; object-fit:cover; display:none; }
 
+  .image-credit{
+    position:absolute; right:0; bottom:0; padding: 3px 8px; font-size: 10px;
+    background: rgba(28,27,26,.65); color:#fff; border-top-left-radius: 8px;
+  }
+
   .navigation-buttons{ display:flex; gap:8px; margin-bottom: 14px; }
   .nav-btn{
     flex:1; padding: 10px; border:none; border-radius: 10px;
@@ -360,7 +366,7 @@
 <!-- DISCLAIMER -->
 <div class="disclaimer-modal" id="disclaimerModal">
   <div class="disclaimer-content">
-    <img class="disclaimer-logo" src="https://wendycolleen.github.io/DarlenesTrip/Images/logo.png" alt="Darlene's trip to Munich, Germany">
+    <img class="disclaimer-logo" src="https://wendycolleen.github.io/GrandpaInMunich/Images/logo.png" alt="Grandpa in Munich, Germany">
 <h2>Welcome to München 2026.</h2>
 <div class="disclaimer-section">
   <h3>📍 Navigation information</h3>
@@ -495,7 +501,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-document.getElementById('headerLogo').src = "https://wendycolleen.github.io/DarlenesTrip/Images/logo.png";
+document.getElementById('headerLogo').src = "https://wendycolleen.github.io/GrandpaInMunich/Images/logo.png";
 
 /* ============================================================
    COLORS PER LEG
@@ -542,7 +548,7 @@ function placeholderSVG(name, hex){
    ============================================================ */
 const TOURS = [
   {
-    id: 'Visiting your Grandson's University',
+    id: "Visiting your Grandson's University",
     title: 'A Walking Tour of some places of interest around LMU',
     color: 'green',
     duration: '90 min',
@@ -563,8 +569,8 @@ In 1920, a young Werner Heisenberg arrived at LMU intending to study mathematics
 LMU's physics history includes another remarkable scientist: Wilhelm Conrad Röntgen. Röntgen discovered X-rays in 1895 while working in Würzburg. He later became a professor at LMU and received the very first Nobel Prize in Physics in 1901.
 
 Today, LMU physicists investigate everything from tiny subatomic particles to enormous galaxies. Their research includes quantum computing, astrophysics, lasers, nanotechnology, and medical physics. In 2015, the European Physical Society officially recognized LMU's Physics Faculty as a Historic Site for its contributions to modern science.`,
-        audioUrl: 'https://wendycolleen.github.io/DarlenesTrip/Audio/Phy.mp3',
-        imageUrl: 'https://wendycolleen.github.io/DarlenesTrip/Images/Phy.png',
+        audioUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Audio/Phy.mp3',
+        imageUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Images/Phy.png',
         placeholder: false
       }, 
 	  {
@@ -589,8 +595,8 @@ One particularly famous figure is Werner Heisenberg, a pioneer of quantum mechan
 Another is Max Planck, whose work helped lay the foundations of quantum theory.
 
 And, of course, LMU continues to educate future scientists`,
-        audioUrl: 'https://wendycolleen.github.io/DarlenesTrip/Audio/LMU.mp3',
-        imageUrl: 'https://wendycolleen.github.io/DarlenesTrip/Images/LMU.jpg',
+        audioUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Audio/LMU.mp3',
+        imageUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Images/LMU.jpg',
         placeholder: false
       },
 	  {
@@ -611,8 +617,8 @@ The square outside the university bears their names, as does the nearby Professo
 Before entering the building, look down at the pavement near the university entrance. Can you find the bronze-colored leaflets embedded in the ground? They commemorate the leaflets the White Rose students distributed.
 
 The White Rose members were university students, not much older than your tour guide. They faced a choice between personal safety and speaking out against injustice. What do you think gives ordinary people the courage to resist when the consequences are so severe?`,
-        audioUrl: 'https://wendycolleen.github.io/DarlenesTrip/Audio/WhiteRose.mp3',
-        imageUrl: 'https://wendycolleen.github.io/DarlenesTrip/Images/White_Rose.jpg',
+        audioUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Audio/WhiteRose.mp3',
+        imageUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Images/White_Rose.jpg',
 imageCredit: 'Photo: Adam Jones / Wikimedia Commons, CC BY-SA 3.0',
         placeholder: false
       },
@@ -632,8 +638,8 @@ Which translates to: Dedicated to victory – Destroyed by war – A reminder to
 The restored lion-drawn chariot finally returned to the top of the arch in 1972, the year Munich hosted the Summer Olympic Games. 
 
 Today, the Siegestor is both a reminder of Bavaria's royal past and a monument encouraging future generations to value peace.`,
-        audioUrl: 'https://wendycolleen.github.io/DarlenesTrip/Audio/Stor.mp3',
-        imageUrl: 'https://wendycolleen.github.io/DarlenesTrip/Images/STor.jpg',
+        audioUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Audio/Stor.mp3',
+        imageUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Images/STor.jpg',
 imageCredit: 'Photo: Martin Falbisoner / Wikimedia Commons, CC BY-SA 4.0',
         placeholder: false
       },
@@ -647,8 +653,8 @@ In the early nineteenth century, King Ludwig I dreamed of transforming Munich in
 Step inside, if the church is open, and look toward the altar. You'll see an enormous fresco depicting The Last Judgment, painted by Peter von Cornelius between 1836 and 1840. Covering more than 200 square meters, it is considered the second-largest altar fresco in the world, surpassed by Michelangelo's famous Last Judgment in the Sistine Chapel in Rome. But here's the surprising part. Despite its extraordinary size and ambition, King Ludwig I was unhappy with the finished painting! The disagreement between the king and the artist became so serious that Cornelius eventually left Munich for Berlin. Even royal patronage couldn't guarantee artistic harmony.
 
 The church has another remarkable feature that you probably won't be able to see from the ground. Its roof is decorated with colorful tiles arranged in intricate patterns, almost like a woven carpet. It was an unusual architectural choice that helped make the church distinctive.`,
-        audioUrl: 'https://wendycolleen.github.io/DarlenesTrip/Audio/LChurch.mp3',
-        imageUrl: 'https://wendycolleen.github.io/DarlenesTrip/Images/LChurch.jpg',
+        audioUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Audio/LChurch.mp3',
+        imageUrl: 'https://wendycolleen.github.io/GrandpaInMunich/Images/LChurch.jpg',
 imageCredit: 'Photo: Rufus46 / Wikimedia Commons, CC BY-SA 3.0',
         placeholder: false
       },
@@ -707,8 +713,6 @@ imageCredit: 'Photo: Rufus46 / Wikimedia Commons, CC BY-SA 3.0',
         imageUrl: '',
         placeholder: false
       },
-    ]
-  },
     ]
   }
 ];
@@ -960,6 +964,12 @@ function renderStopImage(imgWrapId, stop, hex){
   const imgWrap = document.getElementById(imgWrapId);
   if(stop.imageUrl && stop.imageUrl.trim()){
     imgWrap.innerHTML = `<img src="${stop.imageUrl}" alt="${stop.name}" style="display:block;" onerror="console.warn('Familienreise: image failed to load —', this.src); this.parentElement.innerHTML = window.__placeholderFor('${stop.name.replace(/'/g,"\\'")}','${hex}')">`;
+    if(stop.imageCredit){
+      const credit = document.createElement('div');
+      credit.className = 'image-credit';
+      credit.textContent = stop.imageCredit;
+      imgWrap.appendChild(credit);
+    }
   } else {
     imgWrap.innerHTML = placeholderSVG(stop.name, hex);
   }
@@ -1093,12 +1103,16 @@ function toggleAudio(){
   const progress = document.getElementById(ids.audioProgress);
 
   if(audioPlayer.paused){
-    audioPlayer.src = currentStop.audioUrl;
+    // only (re)load when it's a different file, so Resume keeps its place
+    if(audioPlayer.src !== new URL(currentStop.audioUrl, location.href).href || audioPlayer.error){
+      audioPlayer.src = currentStop.audioUrl;
+    }
     audioPlayer.play().then(() => {
       if(icon) icon.innerHTML = '&#10074;&#10074;';
       if(text) text.textContent = 'Pause audio';
       if(progress) progress.classList.add('active');
-    }).catch(() => {
+    }).catch((err) => {
+      if(err.name === 'AbortError') return; // stop was closed while audio was loading
       alert("Couldn't play audio. Check your connection and try again.");
     });
   } else {
